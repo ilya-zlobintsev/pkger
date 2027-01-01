@@ -160,7 +160,7 @@ pub async fn fetch_source(ctx: &Context<'_>, logger: &mut BoxedCollector) -> Res
                             then
                                 unzip $file -d {0}
                             else
-                                cp -rv $file {0}
+                                cp -r $file {0}
                             fi
                         done"#,
                     ctx.build.container_bld_dir.display(),

@@ -114,7 +114,7 @@ impl Package for Deb {
         trace!(logger => "copy source files to build dir");
         ctx.checked_exec(
             &ExecOpts::default()
-                .cmd(&format!("cp -rv . {}", base_dir.display()))
+                .cmd(&format!("cp -r . {}", base_dir.display()))
                 .working_dir(&ctx.build.container_out_dir),
             logger,
         )

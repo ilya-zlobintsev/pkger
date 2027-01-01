@@ -222,7 +222,7 @@ impl Container for DockerContainer {
 
         self.exec(
             &ExecOpts::default()
-                .cmd(&format!("tar -xvf {0} && rm -f {0}", tar_path.display()))
+                .cmd(&format!("tar -xf {0} && rm -f {0}", tar_path.display()))
                 .working_dir(destination),
             logger,
         )

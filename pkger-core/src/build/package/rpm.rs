@@ -69,7 +69,7 @@ impl Package for Rpm {
         trace!(logger => "copy source files to temporary location");
         ctx.checked_exec(
             &ExecOpts::default().cmd(&format!(
-                "cp -rv {} {}",
+                "cp -r {} {}",
                 ctx.build.container_out_dir.display(),
                 tmp_buildroot.display(),
             )),

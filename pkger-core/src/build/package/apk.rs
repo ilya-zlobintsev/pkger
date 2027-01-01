@@ -49,7 +49,7 @@ impl Package for Apk {
         trace!(logger => "copy source files to temporary location");
         ctx.checked_exec(
             &ExecOpts::default()
-                .cmd(&format!("cp -rv . {}", src_dir.display()))
+                .cmd(&format!("cp -r . {}", src_dir.display()))
                 .working_dir(&ctx.build.container_out_dir),
             logger,
         )
