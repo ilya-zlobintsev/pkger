@@ -3,7 +3,7 @@ metadata:
   description: pkger
   arch: x86_64
   license: MIT
-  version: 0.11.5
+  version: 0.11.6
   url: "https://github.com/vv9k/pkger"
   git: "https://github.com/vv9k/pkger.git"
   maintainer: "vv9k"
@@ -38,4 +38,3 @@ install:
   steps:
     - cmd: mkdir -p usr/bin
     - cmd: install -m755 $PKGER_BLD_DIR/target/release/pkger usr/bin/
-

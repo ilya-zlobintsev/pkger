@@ -63,6 +63,7 @@ pub async fn build(ctx: &mut Context, logger: &mut BoxedCollector) -> Result<Ima
                 .build();
 
             let mut stream = images.build(&opts);
+            let mut output = None;
 
             while let Some(chunk) = stream.next().await {
                 let chunk = chunk?;
@@ -93,10 +94,14 @@ pub async fn build(ctx: &mut Context, logger: &mut BoxedCollector) -> Result<Ima
                         let mut image_state = ctx.image_state.write().await;
                         (*image_state).update(ctx.target.clone(), state.clone());
 
-                        return Ok(state);
+                        output = Some(state);
                     }
                     _ => {}
                 }
+            }
+
+            if let Some(state) = output {
+                return Ok(state);
             }
         }
         RuntimeConnector::Podman(podman) => {
@@ -202,6 +207,7 @@ RUN {} {} && \
                 .build();
 
             let mut stream = images.build(&opts);
+            let mut result = None;
 
             while let Some(chunk) = stream.next().await {
                 let chunk = chunk?;
@@ -216,7 +222,7 @@ RUN {} {} && \
                         info!(logger => "{}", stream);
                     }
                     ImageBuildChunk::Digest { aux } => {
-                        return ImageState::new(
+                        let image_result = ImageState::new(
                             &aux.id,
                             &ctx.build.target,
                             CACHED,
@@ -226,13 +232,14 @@ RUN {} {} && \
                             ctx.build.simple,
                             logger,
                         )
-                        .await
+                        .await;
+                        result = Some(image_result);
                     }
                     _ => {}
                 }
             }
 
-            err!("id of image not received")
+            result.unwrap_or_else(|| err!("id of image not received"))
         }
         RuntimeConnector::Podman(podman) => {
             use podman_api::opts::ImageBuildOpts;
